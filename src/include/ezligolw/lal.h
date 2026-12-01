@@ -46,6 +46,11 @@ REAL8FrequencySeries *ligolw_REAL8FrequencySeries_parse(ezxml_t);
 COMPLEX8FrequencySeries *ligolw_COMPLEX8FrequencySeries_parse(ezxml_t);
 COMPLEX16FrequencySeries *ligolw_COMPLEX16FrequencySeries_parse(ezxml_t);
 
+REAL4TimeSeries *ligolw_REAL4TimeSeries_parse(ezxml_t);
+REAL8TimeSeries *ligolw_REAL8TimeSeries_parse(ezxml_t);
+COMPLEX8TimeSeries *ligolw_COMPLEX8TimeSeries_parse(ezxml_t);
+COMPLEX16TimeSeries *ligolw_COMPLEX16TimeSeries_parse(ezxml_t);
+
 
 LALDict *ligolw_PSDs(ezxml_t);
 LALDict *ligolw_PSDsFromFile(const char *);
