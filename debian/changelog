@@ -1,3 +1,9 @@
+ezligolw (0.4.0-1) unstable; urgency=low
+
+  * expand LAL series reading support to REAL4, REAL8, COMPLEX8, COMPLEX16 time- and frequency series.
+
+ -- Kipp Cannon <kipp@g.ecc.u-tokyo.ac.jp>  Tue, 1 Dec 2026 12:00:00 +0900
+
 ezligolw (0.3.1-1) unstable; urgency=low
 
   * fix process_id column in sngl_burst table
