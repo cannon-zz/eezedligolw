@@ -5,8 +5,8 @@ lib_LTLIBRARIES = libezligolw-lal.la
 endif
 
 libezligolw_lal_la_SOURCES = \
-	frequency_series.c \
 	psd.c \
+	series.c \
 	sim_burst.c \
 	sim_inspiral.c \
 	sngl_burst.c \
