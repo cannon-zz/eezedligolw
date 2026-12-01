@@ -41,7 +41,10 @@ int ligolw_time_slide_row_callback(struct ligolw_table *, struct ligolw_table_ro
 void *ligolw_lal_table_get(ezxml_t, const char *, int (struct ligolw_table *, struct ligolw_table_row *, void *));
 
 
+REAL4FrequencySeries *ligolw_REAL4FrequencySeries_parse(ezxml_t);
 REAL8FrequencySeries *ligolw_REAL8FrequencySeries_parse(ezxml_t);
+COMPLEX8FrequencySeries *ligolw_COMPLEX8FrequencySeries_parse(ezxml_t);
+COMPLEX16FrequencySeries *ligolw_COMPLEX16FrequencySeries_parse(ezxml_t);
 
 
 LALDict *ligolw_PSDs(ezxml_t);
