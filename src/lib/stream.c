@@ -51,7 +51,7 @@ char ligolw_stream_delimiter(ezxml_t stream)
 /*
  * Check that the Stream element's encoding related attributes are set to
  * allowed values, and report the encoding type enum.  Returns < 0 on
- * errors, of if the encoding is invalid, or if the encoding is valid but
+ * errors, or if the encoding is invalid, or if the encoding is valid but
  * not supported.  If the encoding is valid and supported, the return value
  * will be one of the three constants:  ligolw_stream_enc_text (delimited
  * text), ligolw_stream_enc_b64be (base64 encoded big-endian data), or
