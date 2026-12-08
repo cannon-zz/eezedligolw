@@ -42,19 +42,19 @@
 const char *ligolw_strip_name(const char *Name, const char *suffix)
 {
 	/* start of Name or 2nd last ':' if more than 1 */
-	const char *start = Name - 1;
+	const char *start;
 	/* last ':' if at least 1 */
 	const char *end = NULL;
 
-	if(Name)
-		for(; *Name; Name++) {
-			if(*Name == ':') {
-				if(end)
-					start = end;
-				end = Name;
-			}
+	if(!Name)
+		return NULL;
+
+	for(start = Name; *Name; Name++)
+		if(*Name == ':') {
+			if(end)
+				start = end + 1;
+			end = Name;
 		}
-	start++;
 
 	if(end && suffix && strcmp(end + 1, suffix))
 		return NULL;
