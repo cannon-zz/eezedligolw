@@ -52,8 +52,9 @@ it easier to find them again in the future.
 - https://github.com/RT-Thread-packages/ezXML
 
 Both of those claim to be version 0.8.5 but 0.8.6 existed before the
-project was abandoned and a snapshot of 0.8.6 is what's in this tree.  It's
-possible those repos, too, are forked from the latest snapshot and just
-haven't updated the version number in their documentation.  I haven't
-bothered doing a comparison of the histories.  The latter has some patches
-that claim to improve unicode support, which might be good to include here.
+project was abandoned and a snapshot of 0.8.6 is what's in this tree, plus
+a few bug fixes.  It's possible those repos, too, are forked from the
+latest snapshot and just haven't updated the version number in their
+documentation.  I haven't bothered doing a comparison of the histories.
+The latter has some patches that claim to improve unicode support, which
+might be good to include here.
