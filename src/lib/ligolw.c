@@ -25,13 +25,17 @@
 
 
 /*
- * Extract the meaningful portion of a Name attribute.  Returns a pointer
- * to the last colon-delimited substring before an optional ":suffix".  If
- * suffix is NULL then any trailing suffix is allowed and the portion
- * preceeding the last ":" is identified and returned, otherwise the suffix
- * must equal the given string.  The return value is NULL if Name is NULL,
- * otherwise the address of the start of the portion identified, or NULL if
- * the suffix does not match.
+ * Extract the meaningful portion of a Name attribute.  The return value is
+ * NULL if Name is NULL.  If there are no colons (":") in Name then the
+ * return value is Name.  Otherwise, if there is at least one colon, and if
+ * suffix is not NULL and the end of Name is not ":suffix" the return value
+ * is NULL.  If the end of Name equals ":suffix" or if suffix is NULL then
+ * the return value is the address of the second last colon-delimited
+ * substring, i.e. the address of the start of the colon-free string
+ * preceding the last colon and suffix.
+ *
+ * NOTE: if Name begins within a colon, the return value is the address of
+ * that colon.
  */
 
 
