@@ -15,6 +15,7 @@ configure~
 debian/control
 examples/*.log
 examples/*.trs
+examples/output.xml
 examples/psd_example
 examples/sim_burst_example
 ezligolw.pc
