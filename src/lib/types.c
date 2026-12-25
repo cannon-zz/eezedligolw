@@ -403,3 +403,33 @@ int ligolw_cell_string_copy(union ligolw_cell *cell, char *dest, size_t len)
 	cell->as_string = NULL;
 	return copied;
 }
+
+
+/*
+ * Free the data pointed to by a ligolw_cell object, if any.  Useful in
+ * error-handling clean-up code paths.  NOTE:  the ligolw_cell object
+ * itself is NOT free()'ed.
+ */
+
+
+void ligolw_cell_free_data(union ligolw_cell *cell, enum ligolw_cell_type type)
+{
+	if(cell)
+		switch(type) {
+		case ligolw_cell_type_char_s:
+		case ligolw_cell_type_char_v:
+		case ligolw_cell_type_ilwdchar:
+		case ligolw_cell_type_ilwdchar_u:
+		case ligolw_cell_type_lstring:
+			free(cell->as_string);
+			cell->as_string = NULL;
+			break;
+		case ligolw_cell_type_blob:
+			free(cell->as_blob.data);
+			cell->as_blob.data = NULL;
+			cell->as_blob.len = 0;
+			break;
+		default:
+			break;
+		}
+}
