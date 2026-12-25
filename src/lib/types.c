@@ -195,12 +195,11 @@ union ligolw_cell *ligolw_cell_from_txt(union ligolw_cell *cell, enum ligolw_cel
 
 
 /*
- * Print the contents of the a union ligolw_cell object to a newly
- * allocated string encoded following the LIGO Light-Weight XML convention.
- * The result is suitable for printing into a Table element, or Array
- * element.  Probably reasonable to use it for a Param element, also, but
- * be aware of the confusion surrounding quoting of strings in Param
- * elements.
+ * Print the contents of a union ligolw_cell object to a newly allocated
+ * string encoded following the LIGO Light-Weight XML convention.  The
+ * result is suitable for printing into a Table element, or Array element.
+ * Probably reasonable to use it for a Param element, also, but be aware of
+ * the confusion surrounding quoting of strings in Param elements.
  *
  * The return value is the address of a newly allocated buffer (which the
  * calling code must free when finished with it), or NULL if an error
@@ -299,18 +298,19 @@ char *ligolw_cell_to_txt(union ligolw_cell cell, enum ligolw_cell_type type)
 
 /*
  * Assign a union ligolw_cell's contents to a C variable.  dest must point
- * to the location of a C type maching the type of the cell's contents.
- * Returns < 0 on failure, or the size of the data in bytes on success.
- * For blob the size of the allocated data is returned, for strings the
- * size of the pointer is returned.
+ * to the location of a C variable whose type matches the type of the
+ * cell's contents (a pointer, in the case of character string and blob
+ * types).  Returns < 0 on failure, or the size of the data in bytes on
+ * success.  For blob the size of the allocated data is returned, for
+ * strings the size of the pointer is returned.
  *
  * This function takes ownership of the ligolw_cell's data, and transfers
  * that ownership to the C variable.  For numeric types this has no
  * meaning, but for pointer types, strings and blobs, after this function
- * call the calling code is required to free() the C pointer destination
- * when finished with it.  To reduce the risk of errors, the cell's data
- * pointer is set to NULL.  It is safe for calling code to call free() on
- * the cell's pointer, but doing so has no effect on allocated memory.
+ * the calling code is required to free() the C pointer destination when
+ * finished with it.  To reduce the risk of errors, the cell's data pointer
+ * is set to NULL.  It is safe for calling code to call free() on the
+ * cell's pointer, but doing so has no effect on allocated memory.
  */
 
 
