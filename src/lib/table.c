@@ -218,22 +218,7 @@ void ligolw_table_free_row_data(struct ligolw_table *table, struct ligolw_table_
 		return;
 	assert(table);
 	for(c = 0; c < table->n_columns; c++)
-		switch(table->columns[c].type) {
-		case ligolw_cell_type_char_s:
-		case ligolw_cell_type_char_v:
-		case ligolw_cell_type_ilwdchar:
-		case ligolw_cell_type_ilwdchar_u:
-		case ligolw_cell_type_lstring:
-			free(row->cells[c].as_string);
-			break;
-
-		case ligolw_cell_type_blob:
-			free(row->cells[c].as_blob.data);
-			break;
-
-		default:
-			break;
-		}
+		ligolw_cell_free_data(&row->cells[c], table->columns[c].type);
 	free(row->cells);
 	/* for safety */
 	row->cells = NULL;
