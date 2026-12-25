@@ -85,8 +85,10 @@ int ligolw_param_get_as_c(ezxml_t elem, void *dst, enum ligolw_cell_type type)
 
 	cell = ligolw_param_parse(elem, &param_type);
 
-	if(param_type != type)
+	if(param_type != type) {
+		ligolw_cell_free_data(&cell, param_type);
 		return -1;
+	}
 
 	return ligolw_cell_to_c(&cell, param_type, dst);
 }
