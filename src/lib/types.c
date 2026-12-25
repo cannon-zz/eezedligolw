@@ -93,6 +93,7 @@ const char *ligolw_type_enum_to_name(enum ligolw_cell_type t)
 size_t ligolw_type_enum_to_size(enum ligolw_cell_type t)
 {
 	switch(t) {
+	case ligolw_cell_type_blob:
 	case ligolw_cell_type_char_s:
 	case ligolw_cell_type_char_v:
 	case ligolw_cell_type_ilwdchar:
