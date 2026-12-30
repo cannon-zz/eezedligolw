@@ -111,7 +111,6 @@ struct ligolw_array *ligolw_array_parse(ezxml_t elem)
 	if(!array)
 		return NULL;
 
-	/* FIXME:  should should :array suffix? */
 	array->name = ligolw_strip_array_name(ezxml_attr(elem, "Name"));
 	array->type = ligolw_type_name_to_enum(ezxml_attr(elem, "Type"));
 	array->delimiter = '\0';
